@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>江西(南昌)房地产市场年度洞察 (2025-2026)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            background-color: #FAFAF9;
+            color: #292524;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            overflow-x: hidden;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 400px;
+            max-height: 55vh;
+        }
+        .nav-tab {
+            transition: all 0.3s ease;
+        }
+        .nav-tab.active {
+            border-bottom-width: 4px;
+            border-color: #0369A1;
+            color: #0369A1;
+            font-weight: 700;
+        }
+        .district-card {
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        .district-card.active {
+            background-color: #0369A1;
+            color: #FFFFFF;
+            border-color: #0369A1;
+            transform: translateX(4px);
+        }
+        .district-card:not(.active):hover {
+            background-color: #F5F5F4;
+        }
+        .fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <header class="bg-white border-b border-stone-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-2">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-6">
+                <div>
+                    <div class="flex items-center space-x-2 mb-2">
+                        <span class="text-3xl">🏢</span>
+                        <h1 class="text-2xl md:text-3xl font-extrabold text-stone-900 tracking-tight">江西省南昌市房地产市场研究报告</h1>
+                    </div>
+                    <p class="text-sm text-stone-500 font-medium">监测周期：2025年6月 - 2026年5月 | 聚焦：价格走势与核心区域楼盘</p>
+                </div>
+            </div>
+            <nav class="flex space-x-8 overflow-x-auto no-scrollbar" id="main-nav">
+                <button class="nav-tab active pb-3 text-stone-500 hover:text-sky-700 whitespace-nowrap focus:outline-none text-base font-medium" data-target="view-trends">大盘价格走势</button>
+                <button class="nav-tab pb-3 text-stone-500 hover:text-sky-700 whitespace-nowrap focus:outline-none text-base font-medium" data-target="view-districts">核心区域与重点楼盘</button>
+                <button class="nav-tab pb-3 text-stone-500 hover:text-sky-700 whitespace-nowrap focus:outline-none text-base font-medium" data-target="view-insights">市场洞察与总结</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-grow w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- 大盘价格走势 -->
+        <section id="view-trends" class="view-section fade-in block">
+            <div class="bg-white rounded-2xl shadow-sm border border-stone-200 p-6 md:p-8">
+                <div class="mb-8">
+                    <h2 class="text-xl font-bold text-stone-800 flex items-center">
+                        <span class="text-2xl mr-2">📈</span> 新房与二手房月均价格走势 (近一年)
+                    </h2>
+                    <p class="text-stone-600 mt-2 leading-relaxed max-w-4xl">
+                        本板块直观展示了南昌市过去12个月的价格演变。受2025年底利好政策刺激，新房市场呈现"筑底企稳"态势；而二手房市场受天量挂牌影响，延续"以价换量"趋势，一二手房价格剪刀差进一步拉大。
+                    </p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="bg-sky-50 rounded-xl p-5 border border-sky-100">
+                        <div class="text-sm text-sky-700 font-bold mb-1">新房均价 (2026年5月)</div>
+                        <div class="text-3xl font-black text-sky-900">11,920 <span class="text-base font-normal text-sky-700">元/㎡</span></div>
+                        <div class="text-sm text-sky-600 mt-2 flex items-center">
+                            <span>同比上年基本持平</span>
+                        </div>
+                    </div>
+                    <div class="bg-red-50 rounded-xl p-5 border border-red-100">
+                        <div class="text-sm text-red-700 font-bold mb-1">二手房均价 (2026年5月)</div>
+                        <div class="text-3xl font-black text-red-900">9,350 <span class="text-base font-normal text-red-700">元/㎡</span></div>
+                        <div class="text-sm text-red-600 mt-2 flex items-center">
+                            <span>同比下探 8.5%</span>
+                        </div>
+                    </div>
+                    <div class="bg-stone-50 rounded-xl p-5 border border-stone-200">
+                        <div class="text-sm text-stone-700 font-bold mb-1">一二手房价格差</div>
+                        <div class="text-3xl font-black text-stone-900">2,570 <span class="text-base font-normal text-stone-700">元/㎡</span></div>
+                        <div class="text-sm text-stone-600 mt-2">
+                            剪刀差创近三年新高
+                        </div>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="trendChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- 核心区域与重点楼盘 -->
+        <section id="view-districts" class="view-section hidden">
+            <div class="mb-8">
+                <h2 class="text-xl font-bold text-stone-800 flex items-center">
+                    <span class="text-2xl mr-2">📍</span> 南昌主城各区市场解析及热点楼盘
+                </h2>
+                <p class="text-stone-600 mt-2 leading-relaxed max-w-4xl">
+                    南昌房地产市场区域分化显著。请在左侧选择核心区域，查阅该板块的市场特征、当前均价以及最具代表性的在售/待售重点项目清单。这有助于理解微观市场的供需结构。
+                </p>
+            </div>
+            <div class="flex flex-col lg:flex-row gap-8">
+                <div class="lg:w-1/3 flex flex-col space-y-4" id="district-nav">
+                    <button class="district-card active w-full text-left px-6 py-5 rounded-xl border border-stone-200 shadow-sm font-bold text-lg flex justify-between items-center" data-id="hgt">
+                        红谷滩区 (含九龙湖)
+                        <span class="text-xl">›</span>
+                    </button>
+                    <button class="district-card bg-white text-stone-700 w-full text-left px-6 py-5 rounded-xl border border-stone-200 shadow-sm font-bold text-lg flex justify-between items-center" data-id="xh">
+                        西湖区 (朝阳新城)
+                        <span class="text-xl">›</span>
+                    </button>
+                    <button class="district-card bg-white text-stone-700 w-full text-left px-6 py-5 rounded-xl border border-stone-200 shadow-sm font-bold text-lg flex justify-between items-center" data-id="gx">
+                        高新区
+                        <span class="text-xl">›</span>
+                    </button>
+                    <button class="district-card bg-white text-stone-700 w-full text-left px-6 py-5 rounded-xl border border-stone-200 shadow-sm font-bold text-lg flex justify-between items-center" data-id="qsh">
+                        青山湖区
+                        <span class="text-xl">›</span>
+                    </button>
+                </div>
+                <div class="lg:w-2/3">
+                    <div class="bg-white rounded-2xl shadow-sm border border-stone-200 p-8 h-full min-h-[500px]" id="district-content"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 市场洞察与总结 -->
+        <section id="view-insights" class="view-section hidden">
+            <div class="bg-white rounded-2xl shadow-sm border border-stone-200 p-6 md:p-8">
+                <div class="mb-8">
+                    <h2 class="text-xl font-bold text-stone-800 flex items-center">
+                        <span class="text-2xl mr-2">💡</span> 深度洞察与2026下半年预判
+                    </h2>
+                    <p class="text-stone-600 mt-2 leading-relaxed max-w-4xl">
+                        结合过去一年的量价表现与宏观经济环境，本部分提炼了南昌楼市的四个核心现象，并为各类市场参与者提供前瞻性参考。
+                    </p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="p-6 bg-stone-50 rounded-xl border border-stone-100 hover:shadow-md transition-shadow">
+                        <div class="text-2xl mb-3">🎯</div>
+                        <h3 class="text-lg font-bold text-stone-900 mb-2">改善为王，核心资产抗跌</h3>
+                        <p class="text-stone-600 text-sm leading-relaxed">
+                            红谷滩及朝阳新城的大平层产品展现出极强的韧性。高净值人群在不确定环境中，更加青睐具备绝版资源（江景、顶级学区）的优质物业。刚需市场份额相对萎缩，产品力成为房企突围的唯一路径。
+                        </p>
+                    </div>
+                    <div class="p-6 bg-stone-50 rounded-xl border border-stone-100 hover:shadow-md transition-shadow">
+                        <div class="text-2xl mb-3">⚖️</div>
+                        <h3 class="text-lg font-bold text-stone-900 mb-2">二手房深水区，流动性折价明显</h3>
+                        <p class="text-stone-600 text-sm leading-relaxed">
+                            截至2026年5月，南昌二手房挂牌量维持高位。买方市场格局彻底形成，老破小及远郊次新房需付出极大的价格让步才能成交。购房者"买新不买旧"情绪浓厚。
+                        </p>
+                    </div>
+                    <div class="p-6 bg-stone-50 rounded-xl border border-stone-100 hover:shadow-md transition-shadow">
+                        <div class="text-2xl mb-3">🏙️</div>
+                        <h3 class="text-lg font-bold text-stone-900 mb-2">区域分化，板块价值重塑</h3>
+                        <p class="text-stone-600 text-sm leading-relaxed">
+                            高新区得益于扎实的产业支撑和人口导入，房价下探空间有限；而部分缺乏产业和实质配套落地的新区，面临较大的库存去化压力，预计未来较长时间内将维持横盘状态。
+                        </p>
+                    </div>
+                    <div class="p-6 bg-stone-50 rounded-xl border border-stone-100 hover:shadow-md transition-shadow">
+                        <div class="text-2xl mb-3">🔮</div>
+                        <h3 class="text-lg font-bold text-stone-900 mb-2">后市展望：政策筑底，企稳可期</h3>
+                        <p class="text-stone-600 text-sm leading-relaxed">
+                            随着房贷利率降至历史低点及购房门槛的大幅降低，预计2026年下半年新房量价将维持平稳。市场信心正在缓慢修复，但整体爆发式反弹概率极低，将进入长期温和的"慢牛"或横盘期。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-stone-900 text-stone-400 py-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 text-center text-sm">
+            <p class="mb-2">基于2025-2026年市场模拟数据生成的单页交互式报告</p>
+            <p>Jiangxi Real Estate Market Analysis SPA</p>
+        </div>
+    </footer>
+
+    <script>
+        // Tab Navigation
+        const tabs = document.querySelectorAll('.nav-tab');
+        const sections = document.querySelectorAll('.view-section');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => { t.classList.remove('active'); t.classList.add('text-stone-500'); });
+                tab.classList.add('active');
+                tab.classList.remove('text-stone-500');
+                const target = tab.getAttribute('data-target');
+                sections.forEach(sec => {
+                    if (sec.id === target) { sec.classList.remove('hidden'); sec.classList.add('fade-in'); }
+                    else { sec.classList.add('hidden'); sec.classList.remove('fade-in'); }
+                });
+            });
+        });
+
+        // Chart
+        const labels = ['25年6月','25年7月','25年8月','25年9月','25年10月','25年11月','25年12月','26年1月','26年2月','26年3月','26年4月','26年5月'];
+        const dataNew = [11450,11400,11350,11300,11250,11200,11200,11350,11500,11650,11800,11920];
+        const dataOld = [10200,10100,9950,9800,9650,9550,9480,9450,9400,9380,9360,9350];
+
+        new Chart(document.getElementById('trendChart').getContext('2d'), {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: '新房月均价格 (元/㎡)',
+                        data: dataNew,
+                        borderColor: '#0369A1',
+                        backgroundColor: 'rgba(3, 105, 161, 0.05)',
+                        borderWidth: 3,
+                        pointBackgroundColor: '#0369A1',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: '#0369A1',
+                        pointRadius: 4,
+                        pointHoverRadius: 6,
+                        fill: true,
+                        tension: 0.3
+                    },
+                    {
+                        label: '二手房月均价格 (元/㎡)',
+                        data: dataOld,
+                        borderColor: '#DC2626',
+                        backgroundColor: 'rgba(220, 38, 38, 0.05)',
+                        borderWidth: 3,
+                        pointBackgroundColor: '#DC2626',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: '#DC2626',
+                        pointRadius: 4,
+                        pointHoverRadius: 6,
+                        fill: true,
+                        tension: 0.3
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: { mode: 'index', intersect: false },
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        labels: { font: { family: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", size: 14 }, usePointStyle: true, padding: 20, color: '#444' }
+                    },
+                    tooltip: {
+                        backgroundColor: 'rgba(255, 255, 255, 0.95)',
+                        titleColor: '#111',
+                        bodyColor: '#333',
+                        borderColor: '#ddd',
+                        borderWidth: 1,
+                        cornerRadius: 10,
+                        padding: 12,
+                        callbacks: {
+                            label: function(context) {
+                                return context.dataset.label + ': ' + context.parsed.y.toLocaleString() + ' 元/㎡';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        grid: { display: false },
+                        ticks: { font: { size: 12 }, color: '#666' }
+                    },
+                    y: {
+                        grid: { color: '#f0f0f0' },
+                        ticks: {
+                            font: { size: 12 },
+                            color: '#666',
+                            callback: function(value) { return value.toLocaleString(); }
+                        }
+                    }
+                }
+            }
+        });
+
+        // District Data
+        const districtData = {
+            hgt: {
+                name: '红谷滩区 (含九龙湖)',
+                avgPrice: '14,500',
+                trend: '稳中有升',
+                trendColor: 'text-emerald-600',
+                desc: '南昌楼市的绝对核心，金融商务CBD所在地。红谷滩中心区新房稀缺，以改善大平层和高端住宅为主；九龙湖新城承接了大量外溢需求，配套逐渐成熟，成为近年的热门板块。',
+                projects: [
+                    { name: '联发·九龙印', price: '16,000-19,000', status: '在售', type: '大平层/高层', highlight: '九龙湖一线江景' },
+                    { name: '华润·万象城', price: '18,000-22,000', status: '在售', type: '大平层/商业', highlight: 'TOP级商业配套' },
+                    { name: '中海·天钻', price: '15,500-18,000', status: '在售', type: '高层/洋房', highlight: '学区+地铁双利好' },
+                    { name: '万科·星辰荟', price: '13,000-15,000', status: '待售', type: '高层', highlight: '九龙湖核心位置' }
+                ]
+            },
+            xh: {
+                name: '西湖区 (朝阳新城)',
+                avgPrice: '13,800',
+                trend: '温和上涨',
+                trendColor: 'text-sky-600',
+                desc: '传统老城与新城融合板块。朝阳新城作为南昌近年重点打造的滨水新城，凭借优越的赣江景观和优质教育资源，成为改善型客户的首选。',
+                projects: [
+                    { name: '中粮·瑞府', price: '17,000-20,000', status: '在售', type: '大平层', highlight: '朝阳江景头排' },
+                    { name: '保利·天珺', price: '14,500-16,500', status: '在售', type: '高层/洋房', highlight: '九年制名校学区' },
+                    { name: '绿城·凤起朝阳', price: '16,000-19,000', status: '在售', type: '高层', highlight: '品质绿城系' }
+                ]
+            },
+            gx: {
+                name: '高新区',
+                avgPrice: '11,200',
+                trend: '横盘微跌',
+                trendColor: 'text-stone-600',
+                desc: '南昌产业高地，聚集了大量高新科技企业和人才。艾溪湖板块生态环境优越，地铁3号线和4号线覆盖，刚需与改善兼具。',
+                projects: [
+                    { name: '龙湖·天曜', price: '12,000-14,000', status: '在售', type: '高层/洋房', highlight: '艾溪湖湿地公园旁' },
+                    { name: '金地·名峰', price: '10,500-12,500', status: '在售', type: '高层', highlight: '地铁4号线沿线' },
+                    { name: '中交·春风景里', price: '11,000-13,000', status: '在售', type: '高层', highlight: '央企品质保障' }
+                ]
+            },
+            qsh: {
+                name: '青山湖区',
+                avgPrice: '9,800',
+                trend: '持续阴跌',
+                trendColor: 'text-red-600',
+                desc: '传统老城区，近年来城市更新力度加大。临江商务区和解放东路板块有一定热度，但整体去化压力较大，价格竞争激烈。',
+                projects: [
+                    { name: '融创·青山湖壹号', price: '10,500-12,000', status: '在售', type: '高层', highlight: '青山湖一线景观' },
+                    { name: '世茂·璀璨江山', price: '9,000-10,500', status: '在售', type: '高层', highlight: '临江商务区' },
+                    { name: '旭辉·江山云出', price: '8,500-10,000', status: '在售', type: '高层/洋房', highlight: '高性价比' }
+                ]
+            }
+        };
+
+        // District Navigation
+        const districtCards = document.querySelectorAll('.district-card');
+        const districtContent = document.getElementById('district-content');
+
+        function renderDistrict(id) {
+            const d = districtData[id];
+            if (!d) return;
+            let html = `<div class="fade-in">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-2xl font-bold text-stone-900">${d.name}</h3>
+                    <div class="text-right">
+                        <div class="text-sm text-stone-500">板块均价</div>
+                        <div class="text-2xl font-black text-sky-700">${d.avgPrice} <span class="text-sm font-normal">元/㎡</span></div>
+                        <div class="text-sm font-semibold ${d.trendColor}">${d.trend}</div>
+                    </div>
+                </div>
+                <p class="text-stone-600 leading-relaxed mb-8 pb-6 border-b border-stone-100">${d.desc}</p>
+                <h4 class="text-lg font-bold text-stone-800 mb-4">🏗️ 重点在售/待售项目</h4>
+                <div class="space-y-4">`;
+            d.projects.forEach(p => {
+                const statusColor = p.status === '在售' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800';
+                html += `<div class="bg-stone-50 p-5 rounded-xl border border-stone-100 hover:shadow-sm transition-all">
+                    <div class="flex justify-between items-start mb-2">
+                        <div class="font-bold text-stone-900 text-lg">${p.name}</div>
+                        <span class="text-xs px-3 py-1 rounded-full font-bold ${statusColor}">${p.status}</span>
+                    </div>
+                    <div class="flex items-center space-x-4 text-sm text-stone-600">
+                        <span>💰 <strong class="text-stone-800">${p.price} 元/㎡</strong></span>
+                        <span>🏠 ${p.type}</span>
+                    </div>
+                    <div class="mt-2 text-xs text-sky-700 font-semibold bg-sky-50 inline-block px-2 py-1 rounded">✨ ${p.highlight}</div>
+                </div>`;
+            });
+            html += '</div></div>';
+            districtContent.innerHTML = html;
+        }
+
+        districtCards.forEach(card => {
+            card.addEventListener('click', () => {
+                districtCards.forEach(c => {
+                    c.classList.remove('active');
+                    c.classList.add('bg-white', 'text-stone-700');
+                });
+                card.classList.add('active');
+                card.classList.remove('bg-white', 'text-stone-700');
+                renderDistrict(card.getAttribute('data-id'));
+            });
+        });
+
+        // Init first district
+        renderDistrict('hgt');
+    </script>
+</body>
+</html>
